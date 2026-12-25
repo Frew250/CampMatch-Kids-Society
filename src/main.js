@@ -5,7 +5,7 @@ export function home() {
   ${campaignHero({
     kicker: 'The First 30',
     headline: 'Help us send our first <em>30 kids</em> to camp in 2027.',
-    lead: 'Our goal is to raise $10,000 to cover camp fees. We’re inviting camps to offer free or discounted spots for kids in BC.',
+    lead: 'Our goal is $10,000 for camp fees. We’re inviting spring and summer camps to offer free or discounted spots for BC kids.',
     primary: { label: 'Become a founding supporter', href: contact('sponsor') },
     secondary: { label: 'How it works', href: '#how' },
     image: { file: 'kids-parachute', alt: 'Children lifting a colourful parachute together in a field' },
@@ -14,10 +14,10 @@ export function home() {
   <section class="wrap split section how-it-works" id="how">
     <div>
       <p class="kicker">How it works</p>
-      <h2>From school to summer camp</h2>
+      <h2>From school to camp</h2>
       <ol class="steps">
         <li><h3>Schools connect families</h3><p>Participating school Parent Advisory Councils (PACs) help families connect with us. Families don’t apply directly or have to prove financial need.</p></li>
-        <li><h3>We find the right camp</h3><p>We’ll look for an available spot at a camp that fits what the child wants to try.</p></li>
+        <li><h3>We find the right camp</h3><p>We’ll look for an open spot at a spring or summer camp that fits the child’s interests.</p></li>
         <li><h3>We bring the cost down</h3><p>A camp can offer a free spot or reduce its fee. With community support, our goal is to cover the remaining camp fees.</p></li>
       </ol>
       <a class="arrow-link" href="/faq/#families">How families take part ${icon('right')}</a>
@@ -39,7 +39,7 @@ export function home() {
       <p class="kicker">Our story</p>
       <h2>Finding a camp is just the beginning.</h2>
       <p>Our founders started CampMatch.ca to help families find a camp their kids would love. Even when the perfect camp is just down the road, the fee can put it out of reach.</p>
-      <p>That’s why they started CampMatch Kids Society, a separate BC nonprofit. Our board is in place, and a school Parent Advisory Council has agreed to help us connect with families for our first summer.</p>
+      <p>That’s why they started CampMatch Kids Society, a separate BC nonprofit. Our board is in place, and a school Parent Advisory Council has agreed to help us connect with families.</p>
       <a class="arrow-link" href="/mission/">More about our mission ${icon('right')}</a>
     </div>
   </section>

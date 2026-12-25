@@ -112,13 +112,13 @@ export function campaignHero({ id, kicker, headline, lead, primary, secondary, i
     <div class="wrap">
       <div>${icon('flag')}<p><strong>$10,000</strong>Fundraising goal</p></div>
       <div>${icon('camp')}<p><strong>30</strong>Kids we aim to send</p></div>
-      <div>${icon('calendar')}<p><strong>2027</strong>Our first summer</p></div>
+      <div>${icon('calendar')}<p><strong>2027</strong>Spring &amp; summer</p></div>
     </div>
   </section>`
 }
 
 const audiences = [
-  ['camp', 'Camp providers', 'Have room for one more camper? Offer a free or discounted spot for summer 2027.', 'Offer a camp spot', contact('camp')],
+  ['camp', 'Camp providers', 'Have room for one more camper? Offer a free or discounted spot in spring or summer 2027.', 'Offer a camp spot', contact('camp')],
   ['school', 'Schools &amp; PACs', 'Help families in your school community find a camp that fits their child.', 'Connect your school', contact('school')],
   ['heart', 'Supporters', 'Ask about sponsoring camp spots as an individual or a business.', 'Explore sponsorship', contact('sponsor')],
   ['family', 'Families', 'Learn how schools connect families with us and what to do if yours isn’t involved yet.', 'How families take part', '/faq/#families'],
@@ -136,7 +136,7 @@ export function pathways(items = audiences) {
 export function invitation() {
   return `<section class="invitation">
     <div class="wrap">
-      <div><h2>Follow our first summer</h2>
+      <div><h2>Follow The First 30</h2>
         <p>Get updates as we work towards 30 camp spots in 2027.</p>
       </div>
       <a class="button light" href="${contact('updates')}">Keep me posted ${icon('right')}</a>

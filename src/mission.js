@@ -11,8 +11,8 @@ export function mission() {
   ${campaignHero({
     id: 'what',
     kicker: 'Our mission',
-    headline: 'Summer camp should be for <em>every kid.</em>',
-    lead: 'We help kids in BC get to camp when fees stand in the way. Our goal is to give 30 kids that chance in summer 2027.',
+    headline: 'Camp should be within reach of <em>every kid.</em>',
+    lead: 'We help kids in BC get to camp when fees stand in the way. Our goal is to send 30 kids to spring or summer camp in 2027.',
     primary: { label: 'Get involved', href: '/involved/' },
     secondary: { label: 'Why camp matters', href: '#need' },
     image: { file: 'camp-hammock', alt: 'Four kids chatting in and around a red hammock among the trees' },

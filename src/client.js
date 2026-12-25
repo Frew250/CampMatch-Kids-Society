@@ -73,7 +73,7 @@ if (share) {
     status.textContent = ''
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Help us send our first 30 kids to camp in 2027', url })
+        await navigator.share({ title: 'Help us send our first 30 kids to spring or summer camp in 2027', url })
         return
       }
       await navigator.clipboard.writeText(url)

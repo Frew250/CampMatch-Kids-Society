@@ -29,7 +29,7 @@ export const questions = [
   {
     id: 'camp',
     question: 'Can our camp offer just one spot or a discount?',
-    answer: 'Yes. We’d love to hear about a single free spot or a reduced fee. Start with your camp’s name and a contact email. We can discuss locations, age groups and dates when we follow up.',
+    answer: 'Yes. We’d love to hear about a single free spot or a reduced fee for a spring or summer camp. Start with your camp’s name and a contact email. We can discuss locations, age groups and dates when we follow up.',
   },
   {
     id: 'sponsor',
@@ -39,7 +39,7 @@ export const questions = [
   {
     id: 'goal',
     question: 'What is the goal for 2027?',
-    answer: 'Our goal is to raise $10,000 and help 30 kids get to camp. The amount we need per child will depend on camp fees and any free or discounted spots we secure.',
+    answer: 'Our goal is to raise $10,000 and send a total of 30 kids to spring or summer camp. The amount we need per child will depend on camp fees and any free or discounted spots we secure.',
   },
   {
     id: 'membership',

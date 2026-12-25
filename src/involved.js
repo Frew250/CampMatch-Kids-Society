@@ -6,7 +6,7 @@ export function involved() {
   <section class="wrap section involved-intro">
     <p class="kicker">Get involved</p>
     <h1>Help a kid get to camp</h1>
-    <p class="lead">Our first goal is to raise $10,000 and send 30 kids to camp in 2027.</p>
+    <p class="lead">Our first goal is to raise $10,000 and send 30 kids to spring or summer camp in 2027.</p>
     <h2 class="sr-only">Ways to get involved</h2>
     ${pathways()}
     <div class="more-ways">

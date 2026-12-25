@@ -46,6 +46,18 @@ test('Page titles and descriptions are present and unique', () => {
 
 const campaignTargets = [/\b2027\b/, /\b30\b/, /\$\s*10,000\b/]
 
+test('Campaign pages and link previews include spring and summer camps', () => {
+  for (const [route, { main, tags }] of pages) {
+    const descriptions = tags.filter(t => t.name === 'meta' &&
+      ['description', 'og:description', 'twitter:description'].includes(t.attrs.name ?? t.attrs.property))
+    for (const copy of [main, ...descriptions.map(t => t.attrs.content)]) {
+      assert.match(copy, /\bspring\b/i, route)
+      assert.match(copy, /\bsummer\b/i, route)
+      assert.doesNotMatch(copy, /\b(first summer|school to summer camp)\b/i, route)
+    }
+  }
+})
+
 test('Home presents the campaign targets in static content', () => {
   const { main } = pages.get('/')
   for (const target of campaignTargets) assert.match(main, target)

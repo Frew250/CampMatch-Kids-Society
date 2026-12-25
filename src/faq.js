@@ -13,7 +13,7 @@ export function faq() {
   return `<section class="wrap faq section">
     <p class="kicker">The First 30</p>
     <h1>Frequently asked questions</h1>
-    <p class="lead">How to take part as a family, school, camp or supporter.</p>
+    <p class="lead">Find out how to take part in our 2027 campaign for spring and summer camps.</p>
     <div class="questions">
       ${questions.map(({ id, question, answer }) => {
         const action = actions[id]
