@@ -1,29 +1,15 @@
-import { contact, icon, invitation, pathways, photo } from './shared.js'
+import { campaignHero, contact, icon, invitation, pathways, photo } from './shared.js'
 
 export function home() {
   return `
-  <section class="wrap hero">
-    <div class="hero-copy">
-      <p class="kicker">${icon('sun')} The First 30</p>
-      <h1>Help us send our first <em>30 kids</em> to camp in 2027.</h1>
-      <p class="lead">Our goal is to raise $10,000 to cover camp fees. We’re inviting camps to offer free or discounted spots for kids in BC.</p>
-      <div class="actions">
-        <a class="button" href="${contact('sponsor')}">Become a founding supporter ${icon('right')}</a>
-        <a class="arrow-link" href="#how">How it works ${icon('down')}</a>
-      </div>
-    </div>
-    <div class="hero-photo">
-      ${photo('kids-parachute', 'Children lifting a colourful parachute together in a field', true)}
-      <img class="patch" src="/camp-patch.svg" width="150" height="150" alt="" />
-    </div>
-  </section>
-  <section class="goals" aria-label="Our first campaign goals">
-    <div class="wrap">
-      <div>${icon('flag')}<p><strong>$10,000</strong>Fundraising goal</p></div>
-      <div>${icon('camp')}<p><strong>30</strong>Kids we aim to send</p></div>
-      <div>${icon('calendar')}<p><strong>2027</strong>Our first summer</p></div>
-    </div>
-  </section>
+  ${campaignHero({
+    kicker: 'The First 30',
+    headline: 'Help us send our first <em>30 kids</em> to camp in 2027.',
+    lead: 'Our goal is to raise $10,000 to cover camp fees. We’re inviting camps to offer free or discounted spots for kids in BC.',
+    primary: { label: 'Become a founding supporter', href: contact('sponsor') },
+    secondary: { label: 'How it works', href: '#how' },
+    image: { file: 'kids-parachute', alt: 'Children lifting a colourful parachute together in a field' },
+  })}
 
   <section class="wrap split section" id="how">
     <div>

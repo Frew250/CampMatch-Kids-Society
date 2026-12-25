@@ -183,8 +183,9 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
   background: var(--sage);
 }
 .steps p { margin-top: .4rem; }
-.story .camp-photo, .mission-intro .camp-photo { object-position: 28% 60%; }
+.story .camp-photo { object-position: 28% 60%; }
 .pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+.partners .pathways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .path {
   display: flex;
   flex-direction: column;
@@ -200,9 +201,6 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
 .path-icon .icon { width: 1.85rem; height: 1.85rem; }
 .path p { font-size: 1.025rem; flex-grow: 1; }
 .path .arrow-link { justify-content: flex-start; gap: .4rem; }
-.mission-intro { padding-block: 3rem var(--section); }
-.partner-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; margin: 2.75rem 0 1.6rem; }
-.partner-list div { padding-top: 1.65rem; border-top: 2px solid var(--line); }
 .involved-intro { padding-top: clamp(2rem, 4vw, 4rem); }
 .more-ways { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2rem; margin-top: 1.7rem; }
 .more-ways span { overflow-wrap: anywhere; }
@@ -285,10 +283,10 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
   .foot-top div { grid-column: 1 / -1; }
   .foot-top p { max-width: 34rem; }
   .invitation .wrap { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-  .partner-list { gap: 1.5rem; }
 }
 @media (max-width: 50rem) {
-  .hero, .split, .contact-grid, .partner-list { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .hero, .split, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .partners .pathways { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-block: .75rem 2.6rem; }
   .hero h1 { font-size: clamp(2.4rem, 7.7vw, 3.45rem); max-width: 38rem; }
   .hero .lead { margin-top: 1rem; }
@@ -302,10 +300,7 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
   .goals strong { font-size: clamp(1.5rem, 5vw, 2.25rem); }
   .goals p { font-size: .95rem; }
   .split .camp-photo { aspect-ratio: 1.6; border-radius: 1.4rem; }
-  .story .camp-photo, .sage .split .camp-photo { grid-row: 2; }
-  .mission-intro { padding-top: 2rem; }
-  .mission-intro h1 { font-size: clamp(2.4rem, 6.65vw, 3.15rem); }
-  .partner-list { margin-block: 1.7rem 1rem; }
+  .story .camp-photo { grid-row: 2; }
   .contact-grid { gap: 1.5rem; }
   .contact-grid .enquiry { grid-area: auto; }
   .contact-section { padding-top: 2rem; }
@@ -349,7 +344,6 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
   .path { grid-template-columns: minmax(0, 1fr); }
   .path-icon { display: none; }
   .hero .button { font-size: .95rem; }
-  .mission-intro h1 { font-size: 2.1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

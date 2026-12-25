@@ -42,9 +42,30 @@ test('Page titles and descriptions are present and unique', () => {
   assert.equal(descriptions.size, routes.length)
 })
 
+const campaignTargets = [/\b2027\b/, /\b30\b/, /\$\s*10,000\b/]
+
 test('Home presents the campaign targets in static content', () => {
   const { main } = pages.get('/')
-  for (const target of [/\b2027\b/, /\b30\b/, /\$\s*10,000\b/]) assert.match(main, target)
+  for (const target of campaignTargets) assert.match(main, target)
+})
+
+test('Home and Mission pair an illustrated hero and two actions with the campaign goals', () => {
+  const hasClass = (tag, name) => tag.attrs.class?.split(/\s+/).includes(name)
+  for (const route of ['/', '/mission/']) {
+    const { tags, ids, html } = pages.get(route)
+    const [first, second] = tags.filter(t => t.name === 'section')
+    assert.ok(hasClass(first, 'hero') && hasClass(second, 'goals'), route)
+    const hero = tags.slice(tags.indexOf(first), tags.indexOf(second))
+    const find = (type, name) => hero.find(t => t.name === type && hasClass(t, name))?.attrs
+    const photo = find('img', 'camp-photo')
+    assert.ok(photo?.src && photo.fetchpriority === 'high' && photo.loading !== 'lazy', route)
+    assert.ok(find('img', 'patch')?.src, route)
+    assert.ok(find('a', 'button')?.href?.startsWith('/involved/'), route)
+    const secondary = find('a', 'arrow-link')?.href
+    assert.ok(secondary?.startsWith('#') && ids.includes(secondary.slice(1)), route)
+    const [, goals] = html.match(/<section\b[^>]*>[\s\S]*?<\/section>/gi)
+    for (const target of campaignTargets) assert.match(text(goals), target, route)
+  }
 })
 
 test('Every footer and the sponsorship FAQ explain the current charity status', () => {

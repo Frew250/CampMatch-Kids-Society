@@ -92,6 +92,31 @@ export function photo(file, alt, eager = false) {
     ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${alt}" />`
 }
 
+export function campaignHero({ id, kicker, headline, lead, primary, secondary, image }) {
+  return `<section class="wrap hero"${id ? ` id="${id}"` : ''}>
+    <div class="hero-copy">
+      <p class="kicker">${icon('sun')} ${kicker}</p>
+      <h1>${headline}</h1>
+      <p class="lead">${lead}</p>
+      <div class="actions">
+        <a class="button" href="${primary.href}">${primary.label} ${icon('right')}</a>
+        <a class="arrow-link" href="${secondary.href}">${secondary.label} ${icon('down')}</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      ${photo(image.file, image.alt, true)}
+      <img class="patch" src="/camp-patch.svg" width="150" height="150" alt="" />
+    </div>
+  </section>
+  <section class="goals" aria-label="Our first campaign goals">
+    <div class="wrap">
+      <div>${icon('flag')}<p><strong>$10,000</strong>Fundraising goal</p></div>
+      <div>${icon('camp')}<p><strong>30</strong>Kids we aim to send</p></div>
+      <div>${icon('calendar')}<p><strong>2027</strong>Our first summer</p></div>
+    </div>
+  </section>`
+}
+
 const audiences = [
   ['camp', 'Camp providers', 'Have room for one more camper? Offer a free or discounted spot for summer 2027.', 'Offer a camp spot', contact('camp')],
   ['school', 'Schools &amp; PACs', 'Help families in your school community find a camp that fits their child.', 'Connect your school', contact('school')],
@@ -99,8 +124,8 @@ const audiences = [
   ['family', 'Families', 'Learn how schools connect families with us and what to do if yours isn’t involved yet.', 'How families take part', '/faq/#families'],
 ]
 
-export function pathways() {
-  return `<div class="pathways">${audiences.map(([symbol, title, body, label, url]) => `
+export function pathways(items = audiences) {
+  return `<div class="pathways">${items.map(([symbol, title, body, label, url]) => `
     <a href="${url}" class="path">
       <span class="path-icon">${icon(symbol)}</span>
       <h3>${title}</h3><p>${body}</p>
