@@ -7,6 +7,8 @@ const routes = ['/', '/mission/', '/involved/', '/faq/']
 const dist = new URL('../dist/', import.meta.url)
 const read = path => readFileSync(new URL(path, dist), 'utf8')
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\s+/g, ' ').trim()
+const hasClass = (tag, name) => tag.attrs.class?.split(/\s+/).includes(name)
+const srcsetUrls = attrs => attrs.srcset?.split(',').map(s => s.trim().split(/\s+/)[0]) ?? []
 
 // The generated pages use simple HTML. Inspect the build without executing client scripts.
 function page(route) {
@@ -50,7 +52,6 @@ test('Home presents the campaign targets in static content', () => {
 })
 
 test('Home and Mission pair an illustrated hero and two actions with the campaign goals', () => {
-  const hasClass = (tag, name) => tag.attrs.class?.split(/\s+/).includes(name)
   for (const route of ['/', '/mission/']) {
     const { tags, ids, html } = pages.get(route)
     const [first, second] = tags.filter(t => t.name === 'section')
@@ -65,6 +66,21 @@ test('Home and Mission pair an illustrated hero and two actions with the campaig
     assert.ok(secondary?.startsWith('#') && ids.includes(secondary.slice(1)), route)
     const [, goals] = html.match(/<section\b[^>]*>[\s\S]*?<\/section>/gi)
     for (const target of campaignTargets) assert.match(text(goals), target, route)
+  }
+})
+
+test('Home and Mission use distinct camp photos, including responsive variants', () => {
+  const seen = new Map()
+  for (const route of ['/', '/mission/']) {
+    for (const tag of pages.get(route).tags.filter(t => t.name === 'img' && hasClass(t, 'camp-photo'))) {
+      const files = [tag.attrs.src, ...srcsetUrls(tag.attrs)]
+      // Treat the 640px and 1200px files in one image as the same photograph.
+      const photos = new Set(files.map(file => new URL(file, origin + route).pathname.replace(/-\d+\.webp$/, '')))
+      for (const photo of photos) {
+        assert.ok(!seen.has(photo), `${route} reuses ${photo} from ${seen.get(photo)}`)
+        seen.set(photo, route)
+      }
+    }
   }
 })
 
@@ -110,8 +126,7 @@ for (const [route, { html, tags, ids, main }] of pages) {
 
   test(`${route} internal links, anchors and images resolve`, () => {
     for (const { attrs } of tags) {
-      const sources = attrs.srcset?.split(',').map(s => s.trim().split(/\s+/)[0]) ?? []
-      for (const ref of [attrs.href, attrs.src, ...sources].filter(Boolean)) {
+      for (const ref of [attrs.href, attrs.src, ...srcsetUrls(attrs)].filter(Boolean)) {
         const url = new URL(ref, origin + route)
         if (url.origin !== origin) continue
         const target = pages.get(url.pathname.replace(/\/index\.html$/, '/'))

@@ -142,6 +142,10 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
   border-radius: 6.5rem 1.9rem 6.5rem 1.9rem;
   object-position: 56% center;
 }
+/* Keep the whole group in the Mission photo when the two columns narrow. */
+@media (width > 50rem) {
+  #what .camp-photo { aspect-ratio: 1.14; object-position: 46% center; }
+}
 .patch {
   position: absolute;
   width: clamp(6rem, 10vw, 8.8rem);
