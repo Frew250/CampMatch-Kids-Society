@@ -11,7 +11,7 @@ export function home() {
     image: { file: 'kids-parachute', alt: 'Children lifting a colourful parachute together in a field' },
   })}
 
-  <section class="wrap split section" id="how">
+  <section class="wrap split section how-it-works" id="how">
     <div>
       <p class="kicker">How it works</p>
       <h2>From school to summer camp</h2>

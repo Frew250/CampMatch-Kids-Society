@@ -17,6 +17,40 @@ document.addEventListener('focusin', event => {
   if (!menu.contains(event.target)) menu.open = false
 })
 
+// How it works is part of Home. Keep both menus in sync even after a manual scroll.
+const how = document.querySelector('.how-it-works')
+if (how) {
+  const header = document.querySelector('.site-header')
+  const homeLinks = header.querySelectorAll('nav a[href="/"]')
+  const howLinks = header.querySelectorAll('nav a[href="/#how"]')
+  let showingHow = false
+  function updateNavigation() {
+    const { top, bottom } = how.getBoundingClientRect()
+    const marker = Math.max(header.offsetHeight + 1, window.innerHeight / 3)
+    const active = top <= marker && marker < bottom
+    if (active === showingHow) return
+    showingHow = active
+    for (const link of homeLinks) link.ariaCurrent = active ? null : 'page'
+    for (const link of howLinks) link.ariaCurrent = active ? 'location' : null
+  }
+  updateNavigation()
+  window.addEventListener('scroll', updateNavigation, { passive: true })
+  window.addEventListener('resize', updateNavigation)
+
+  // A font swap can change the hero height during a fresh jump to /#how.
+  // Leave history restoration and any scrolling the visitor starts alone.
+  if (location.hash === '#how' && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    const landing = new AbortController()
+    for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.addEventListener(event, () => landing.abort(), { passive: true, signal: landing.signal })
+    }
+    document.fonts.ready.then(() => {
+      if (!landing.signal.aborted && location.hash === '#how') how.scrollIntoView()
+      landing.abort()
+    })
+  }
+}
+
 function showAnswer(hash) {
   const answer = document.getElementById(hash.slice(1))
   if (!answer?.matches('.questions details')) return

@@ -13,6 +13,8 @@
   --display: "Nunito", system-ui, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --section: clamp(3.5rem, 6.5vw, 6.5rem);
+  --header-height: 6.35rem;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -42,7 +44,6 @@ summary::-webkit-details-marker { display: none; }
   box-shadow: 0 0 0 5px white;
 }
 [hidden] { display: none !important; }
-[id] { scroll-margin-top: 1.5rem; }
 main:focus, #contact:focus { outline: none; box-shadow: none; }
 .wrap { width: min(1180px, 100% - var(--gutter) * 2); margin-inline: auto; }
 .section { padding-block: var(--section); }
@@ -92,15 +93,21 @@ p + .button { margin-top: 1.65rem; }
 p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
 
 /* Shared header. The disclosure is usable before the client script loads. */
-.skip { position: absolute; left: 1rem; top: -10rem; padding: .65rem 1rem; background: white; z-index: 10; }
+.skip { position: fixed; left: 1rem; top: -10rem; padding: .65rem 1rem; background: white; z-index: 10; }
 .skip:focus { top: 1rem; }
 .header-inner, .desktop-nav, .mobile-nav summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.site-header { position: relative; z-index: 2; }
-.header-inner { min-height: 6.35rem; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--cream);
+  box-shadow: 0 1px 0 var(--line);
+}
+.header-inner { min-height: var(--header-height); }
 .logo { display: inline-block; vertical-align: middle; width: 13.8rem; margin-left: -1.4rem; }
 .desktop-nav { gap: clamp(1.5rem, 2.75vw, 2.75rem); font-size: 1rem; }
 .desktop-nav a { position: relative; padding-block: .6rem; }
@@ -168,6 +175,10 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
 .goals strong { font: 900 clamp(2.1rem, 3.3vw, 3.05rem)/1.05 var(--display); letter-spacing: -.025em; color: white; }
 
 /* Mission, story and participation */
+.how-it-works {
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(2rem, 6svh, var(--section));
+}
 .steps { counter-reset: step; margin-top: 1.95rem; }
 .steps li { position: relative; counter-increment: step; padding-left: 3.8rem; }
 .steps li + li { margin-top: 1.4rem; }
@@ -187,6 +198,18 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
   background: var(--sage);
 }
 .steps p { margin-top: .4rem; }
+@media (max-height: 48rem) {
+  .how-it-works { padding-block: 1.5rem; }
+  .how-it-works .kicker { margin-bottom: .7rem; }
+  .steps { margin-top: 1.25rem; }
+  .steps li + li { margin-top: 1rem; }
+  .steps p { margin-top: .25rem; line-height: 1.5; }
+  .steps + .arrow-link { margin-top: .75rem; }
+}
+@media (orientation: portrait) and (width > 50rem) {
+  .how-it-works { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .how-it-works .camp-photo { aspect-ratio: 1.9; }
+}
 .story .camp-photo { object-position: 28% 60%; }
 .pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
 .partners .pathways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -225,6 +248,7 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
 .faq h2 { font-size: 1.85rem; margin-bottom: 1rem; }
 .questions { margin-block: 2.5rem; }
 .questions details {
+  scroll-margin-top: 1.5rem;
   padding-inline: clamp(1.1rem, 2.25vw, 2rem);
   border: 1px solid var(--line);
   border-radius: 1rem;
@@ -268,15 +292,17 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
   .goals .icon { width: 2.2rem; height: 2.2rem; }
 }
 @media (max-width: 55rem) {
+  :root { --header-height: 5.25rem; }
   .desktop-nav { display: none; }
   .mobile-nav { display: block; }
-  .header-inner { min-height: 5.25rem; }
   .mobile-nav summary { gap: .5rem; font-size: 1rem; min-height: 44px; }
   .mobile-nav[open] .icon-menu, .mobile-nav:not([open]) .icon-close { display: none; }
   .mobile-nav nav {
     position: absolute;
     inset: 100% 0 auto;
     display: grid;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
     padding: .3rem var(--gutter) 1.5rem;
     background: var(--cream);
     box-shadow: 0 16px 16px #103b3214;
@@ -311,12 +337,12 @@ p + .arrow-link, .steps + .arrow-link { margin-top: 1.2rem; }
   .foot-bottom { justify-content: flex-start; }
 }
 @media (max-width: 37.5rem) {
+  :root { --header-height: 4.8rem; }
   body { font-size: 1rem; }
   h1 { font-size: clamp(2.25rem, 9.5vw, 2.9rem); }
   h2 { font-size: 2rem; }
   h3 { font-size: 1.25rem; }
   .logo { width: 11rem; margin-left: -1.1rem; }
-  .header-inner { min-height: 4.8rem; }
   .hero { padding-top: .25rem; gap: 1.55rem; padding-bottom: 1.8rem; }
   .hero h1 { font-size: clamp(2rem, 9.25vw, 2.85rem); line-height: 1.075; }
   .hero-photo .camp-photo { aspect-ratio: 1.51; }
