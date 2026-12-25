@@ -31,5 +31,8 @@ dist-ssr
 .tmp-photos/
 .tmp-grayscale/
 
+# Local review notes and screenshots
+/review/
+
 # Local backup folder (kept locally, not committed)
 DO Not Delete/

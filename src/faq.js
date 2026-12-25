@@ -1,31 +1,30 @@
-import './style.css'
-import { base, mail, eyebrow, h2cls, wrap, sectionY, siteHeader, siteFooter, faqAccordion, btnPrimary, btnGhostLight } from './shared.js'
+import { questions } from './questions.js'
+import { contact, icon } from './shared.js'
 
-document.querySelector('#app').innerHTML = `
-  ${siteHeader('faq')}
+const actions = {
+  families: ['How schools can get involved', '#school'],
+  school: ['Connect your school', contact('school')],
+  camp: ['Offer a camp spot', contact('camp')],
+  sponsor: ['Ask about sponsorship', contact('sponsor')],
+  membership: ['Ask about membership', contact('membership')],
+}
 
-  <main id="main">
-    <section class="bg-sage">
-      <div class="${wrap} ${sectionY}">
-        <div class="mx-auto max-w-[760px] text-center">
-          <p class="${eyebrow} text-eyebrow">FAQ</p>
-          <h1 class="mt-3 ${h2cls} text-ink">Questions, answered</h1>
-          <p class="mt-4 text-lg text-muted">Everything you might be wondering about Camp Match Kids Society.</p>
-        </div>
-
-        <div class="mt-12">${faqAccordion()}</div>
-
-        <div class="mx-auto mt-12 max-w-[820px] rounded-[22px] bg-white p-6 text-center shadow-sm md:p-9">
-          <h2 class="text-2xl text-ink">Still have a question?</h2>
-          <p class="mx-auto mt-2 max-w-md text-muted">We'd love to hear from you, whether you run a camp, want to help, or just want to learn more.</p>
-          <div class="mt-6 flex flex-wrap justify-center gap-3">
-            <a href="${mail('Hello from your website')}" class="${btnPrimary}">Get in touch</a>
-            <a href="${base}involved/" class="${btnGhostLight}">Get involved</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  ${siteFooter()}
-`
+export function faq() {
+  return `<section class="wrap faq section">
+    <p class="kicker">The First 30</p>
+    <h1>Frequently asked questions</h1>
+    <p class="lead">How to take part as a family, school, camp or supporter.</p>
+    <div class="questions">
+      ${questions.map(({ id, question, answer }) => {
+        const action = actions[id]
+        return `<details id="${id}">
+          <summary>${question} ${icon('plus')}</summary>
+          <p>${answer}</p>
+          ${action ? `<a class="arrow-link" href="${action[1]}">${action[0]} ${icon('right')}</a>` : ''}
+        </details>`
+      }).join('')}
+    </div>
+    <h2>Still have a question?</h2>
+    <a class="button" href="${contact('general')}">Contact us ${icon('right')}</a>
+  </section>`
+}

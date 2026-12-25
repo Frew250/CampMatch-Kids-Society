@@ -10,8 +10,8 @@ something new and it's approved, add it here.
 
 ## One-liners
 
-- **What we do (barbecue):** "We help kids whose families can't swing the cost get to
-  summer camp — we cover fees, and we work with camps to open up free or discounted spots."
+- **What we do** — “Our goal is to raise $10,000 to cover camp fees. We’re inviting
+  camps to offer free or discounted spots for kids in BC.”
 - **Positioning vs the marketplace:** CampMatch.ca says *"find the right camp."* The
   Society says *"make sure every kid gets one."*
 
@@ -26,25 +26,29 @@ something new and it's approved, add it here.
 - "Camp should be for every kid"
 - "Big summers for little people"
 
-## The honest "this is real" facts (use instead of stats)
+## Confirmed facts and campaign goals
 
-Present tense, true today, no numbers:
-1. **A board in place** — ready to incorporate as a BC nonprofit.
-2. **Camps already offering spots.**
-3. **Supporters already stepping up.**
+1. CampMatch Kids Society incorporated in BC on July 16, 2026. Its board is in place.
+2. A school Parent Advisory Council has agreed to help us connect with families.
+3. The First 30 aims to raise $10,000 and send 30 kids to camp in 2027.
+   Invite camps to offer spots until the Society confirms an actual offer.
 
 ## Calls to action (capture, not donate)
 
-- Primary everywhere: **"Keep me posted"** (email capture; mailto for now — no backend).
-- Segmented "Get involved": **I'm a parent** ("Tell us about your kid") · **I run a camp**
-  ("Offer spots / partner") · **I want to help** ("Be first to know when you can give").
-- Family path wording is dignity-first: *"Tell us about your kid,"* never "apply" / "qualify."
+- Invite supporters to enquire about sponsorship or request campaign updates.
+- Camps can offer a spot. Schools can introduce their PAC.
+- Link families to “How families take part.” Keep questions general and leave out
+  children's details and family financial information.
 
 ## Footer / legal line (must appear)
 
-> "Camp Match Kids Society is a BC nonprofit (incorporating) — the charitable sibling of,
-> but a separate organisation from, the for-profit CampMatch.ca. Donations and tax
-> receipts will open once our charitable registration is complete."
+> CampMatch Kids Society is incorporated in BC as a nonprofit. We’re not a registered
+> charity yet, so we can’t issue tax receipts.
+>
+> We share founders with CampMatch.ca, a separate, for-profit camp discovery service.
+
+Repeat the receipt notice in the supporter FAQ. Both locations share
+`charityNotice` in `src/shared.js`.
 
 ## Words to avoid (dignity)
 

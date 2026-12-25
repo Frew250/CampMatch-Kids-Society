@@ -19,20 +19,20 @@ so talk in plain human language, not jargon.
 
 ## What this is
 
-A single-page marketing/credibility site for **CampMatch Kids Society** — a BC
-nonprofit (incorporating) that helps kids whose families can't afford it get to
-summer camp. It is the charitable sibling of, but separate from, the for-profit
-**CampMatch.ca**. Pre-launch; the site's job is to convey real traction and
-capture interest (not take donations yet).
+A four-page campaign site for **CampMatch Kids Society**, incorporated in BC
+on July 16, 2026. The Society shares founders with the separate for-profit
+**CampMatch.ca**. The site gathers interest in The First 30. A school PAC has
+agreed to help connect families. Keep camp spots framed as an invitation
+until an offer is confirmed.
 
 ### Entity guardrails (highest-risk — get this right)
 
 - The two entities are **separate**: the for-profit **CampMatch.ca** and the
   nonprofit **CampMatch Kids Society**. Never blur them or imply the Society's
   traction belongs to the for-profit (or vice versa).
-- The Society is **incorporating, not yet a registered charity**. Never imply
-  charitable-registration status, never promise or reference tax receipts, and
-  don't use "donate"/donation-capture language — the site captures interest only.
+- The Society is **incorporated in BC**. The shared footer and supporter FAQ
+  must say “We’re not a registered charity yet, so we can’t issue tax receipts.”
+  Never promise receipts or collect payments on this site.
 - When in doubt on entity, legal, or donation wording, stop and ask. See
   **[docs/brand-guidelines.md](docs/brand-guidelines.md)** for the full rules.
 

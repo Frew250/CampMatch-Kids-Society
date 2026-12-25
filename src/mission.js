@@ -1,143 +1,39 @@
-import './style.css'
-import {
-  base, mail, eyebrow, h2cls, wrap, sectionY, btnPrimary,
-  navLinks, mobileMenu, siteFooter, ctaCard,
-  I_HEART, I_TENT, I_DOOR,
-} from './shared.js'
+import { icon, invitation, photo } from './shared.js'
 
-const needFigure = (extra) =>
-  `<figure class="relative ${extra}">
-    <img src="${base}kids-parachute.jpg" alt="Kids playing a parachute game together in a field at camp" loading="lazy" class="aspect-[4/3] w-full rounded-[24px] object-cover shadow-[0_34px_70px_-34px_rgba(0,0,0,0.7)] ring-1 ring-white/15" />
-    <span class="pointer-events-none absolute inset-0 rounded-[24px] bg-gradient-to-t from-ink/25 via-transparent to-orange/10"></span>
-  </figure>`
+export function mission() {
+  return `
+  <section class="wrap split mission-intro" id="what">
+    <div>
+      <p class="kicker">${icon('sun')} Our mission</p>
+      <h1>Every kid deserves a summer to <em>remember.</em></h1>
+      <p class="lead">We help kids get to summer camp when fees stand in the way. Our first goal is to raise $10,000 and send 30 kids to camp in 2027.</p>
+      <a href="/involved/" class="button">Get involved ${icon('right')}</a>
+    </div>
+    ${photo('mission-soccer', 'A group of kids running after a soccer ball on a sunny field', true)}
+  </section>
 
-document.querySelector('#app').innerHTML = `
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-display focus:font-bold focus:text-ink">Skip to content</a>
-  <header id="top" class="relative isolate overflow-hidden bg-cream text-ink">
-    <img src="${base}mission-soccer.jpg" alt="Kids playing soccer on a sunny field with mountains behind" class="absolute inset-0 -z-10 h-full w-full object-cover object-[35%_62%] md:object-[30%_60%]" fetchpriority="high" />
-    <!-- Warm cream scrim behind the copy only; fades out before the kids so the photo stays vivid. -->
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#faf3e5]/94 from-0% via-[#faf3e5]/40 via-30% to-transparent to-58% md:hidden"></div>
-    <div class="absolute inset-0 -z-10 hidden bg-gradient-to-l from-[#faf3e5]/94 from-0% via-[#faf3e5]/44 via-30% to-transparent to-58% md:block"></div>
-
-    <div class="mx-auto flex min-h-dvh max-w-[1180px] flex-col px-5 md:px-12">
-      <div class="flex items-center justify-between gap-4 py-5">
-        <a href="${base}" class="flex items-center" aria-label="Camp Match Kids Society home">
-          <img src="${base}logo-banner.svg" alt="Camp Match Kids Society" class="h-11 w-auto md:h-12" />
-        </a>
-        <nav class="hidden items-center gap-7 font-display text-sm font-bold text-ink/70 md:flex" aria-label="Primary">
-          ${navLinks('mission')}
-        </nav>
-        ${mobileMenu()}
-      </div>
-
-      <div class="flex flex-1 flex-col">
-        <!-- Mobile: copy pinned top-right over the sky, CTA floated in the middle. -->
-        <div class="flex flex-1 flex-col md:hidden">
-          <div class="flex flex-col items-end pt-4 text-right">
-            <p class="${eyebrow} text-orange-deep">Our mission</p>
-            <h1 class="mt-3 text-[2rem] leading-[1.1] text-ink sm:text-4xl">Raise <span class="text-orange">$10,000</span> to send <span class="text-orange">30 kids</span> to camp in 2027.</h1>
-            <p class="mt-4 text-lg text-ink/75">That's our first goal.</p>
-          </div>
-          <div class="flex flex-1 items-end justify-center pb-8">
-            <a href="${base}involved/" class="${btnPrimary}">Get involved</a>
-          </div>
-        </div>
-
-        <!-- Desktop: right-aligned block, vertically centered. -->
-        <div class="hidden flex-1 items-center md:flex">
-          <div class="ml-auto flex max-w-xl flex-col items-end py-16 text-right">
-            <p class="${eyebrow} text-orange-deep">Our mission</p>
-            <h1 class="mt-3 text-5xl leading-[1.1] text-ink lg:text-[54px]">Raise <span class="text-orange">$10,000</span> to send <span class="text-orange">30 kids</span> to camp in 2027.</h1>
-            <p class="mt-5 text-lg text-ink/75">That's our first goal.</p>
-            <div class="mt-8"><a href="${base}involved/" class="${btnPrimary}">Get involved</a></div>
-          </div>
-        </div>
+  <section class="sage section" id="need">
+    <div class="wrap split">
+      ${photo('kids-stem', 'A group of children learning together around a 3D printer')}
+      <div>
+        <p class="kicker">Why camp matters</p>
+        <h2>A week to try something new</h2>
+        <p>For one kid, that might mean building a first robot. For another, it’s finding the courage to join a game or making a friend on the first day.</p>
+        <p>Families can find the right camp and still face a fee they can’t manage. We bring together schools, camp providers and local supporters to make that week possible.</p>
+        <a class="arrow-link" href="/faq/#families">Information for families ${icon('right')}</a>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main id="main">
-    <section id="what" class="bg-cream">
-      <div class="${wrap} ${sectionY}">
-        <div class="mx-auto max-w-[760px] text-center">
-          <p class="${eyebrow} text-eyebrow">What we do</p>
-          <h2 class="mt-3 ${h2cls} text-ink">Three ways we help</h2>
-        </div>
-        <div class="mt-10 rounded-[28px] bg-white p-4 shadow-[0_40px_80px_-40px_rgba(15,46,39,0.28)] sm:p-6 md:mt-12 md:p-[30px]">
-          <div class="grid gap-5 md:grid-cols-3 md:gap-6">
-            ${[
-              [I_HEART, '01', 'Cover the fees', "We raise funds to pay camp fees families can't, so cost stops being the reason a kid stays home."],
-              [I_TENT, '02', 'Open up spots', 'We work with camps to create free and discounted places, opening more room for more kids, every season.'],
-              [I_DOOR, '03', 'Keep it kind', 'We work with Parent Advisory Councils to identify families who could benefit from a scholarship, so support reaches kids kindly, without anyone having to prove their need.'],
-            ]
-              .map(
-                ([ic, n, t, p]) => `
-            <article class="group relative overflow-hidden rounded-2xl bg-[#faf6ec] p-6 transition duration-[250ms] ease-out hover:-translate-y-1.5 hover:shadow-[0_22px_46px_-22px_rgba(15,46,39,0.3)] md:p-7">
-              <span class="pointer-events-none absolute right-4 top-1 font-display text-6xl font-extrabold text-ink/[0.06]">${n}</span>
-              <span class="grid h-14 w-14 place-items-center rounded-2xl bg-[#dde8e1] text-teal-deep">${ic}</span>
-              <h3 class="mt-5 text-xl text-ink">${t}</h3>
-              <p class="mt-2 text-sand">${p}</p>
-              <span class="mt-5 block h-1 w-8 rounded-full bg-orange transition-all duration-300 group-hover:w-16"></span>
-            </article>`
-              )
-              .join('')}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="need" class="relative isolate overflow-hidden bg-ink text-white">
-      <div class="pointer-events-none absolute -right-20 -top-20 -z-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(226,98,42,0.22),transparent_70%)]"></div>
-      <div class="${wrap} ${sectionY}">
-        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(360px,460px)] lg:items-center lg:gap-16">
-          <div>
-            <p class="${eyebrow} text-flame">The need</p>
-            <h2 class="mt-3 ${h2cls} text-white">For too many kids, camp is out of reach</h2>
-            ${needFigure('mt-7 lg:hidden')}
-            <div class="mt-7 space-y-4 text-lg text-mist">
-              <p>Camp is where kids make friends, build confidence, and discover what they're capable of. But for many families, the cost simply isn't there, and a child misses out on a chance that could shape their whole year.</p>
-              <p>It's rarely about wanting it less. It's about cost becoming a wall between a kid and the camp they were hoping for.</p>
-            </div>
-          </div>
-          ${needFigure('hidden lg:block')}
-        </div>
-      </div>
-    </section>
-
-    <section id="how" class="bg-sage">
-      <div class="${wrap} ${sectionY}">
-        <div class="mx-auto max-w-[760px] text-center">
-          <p class="${eyebrow} text-eyebrow">How it works</p>
-          <h2 class="mt-3 ${h2cls} text-ink">A simple path to camp</h2>
-          <p class="mt-4 text-lg text-muted">Three steps, built around the kid.</p>
-        </div>
-        <div class="relative isolate mt-12 md:mt-[60px]">
-          <ol class="grid gap-7 md:grid-cols-3 md:gap-[30px]">
-            ${[
-              ['Communities step up', 'Camps offer spaces. Donors and supporters fund them. Everyone plays a part in opening the door.'],
-              ['We make the match', "We connect each child to the right partner camp and cover the cost, with no family asked to prove they're in need."],
-              ['A kid gets to camp', 'Friendships, confidence, new experiences, and memories that stick.'],
-            ]
-              .map(
-                ([t, p], i) => `
-            <li class="group relative z-10 mt-[36px] flex flex-col items-center rounded-[18px] border border-[#e2e9e4] bg-white px-6 pb-[38px] pt-[58px] text-center transition duration-[250ms] ease-out hover:-translate-y-1.5 hover:shadow-[0_22px_46px_-22px_rgba(15,46,39,0.34)]">
-              <span class="absolute left-1/2 top-0 grid h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[5px] border-sage bg-step font-display text-2xl font-extrabold text-white shadow-[0_10px_24px_-6px_rgba(15,88,74,0.5)]">${i + 1}</span>
-              <h3 class="text-[23px] font-bold leading-tight text-ink">${t}</h3>
-              <p class="mx-auto mt-3 max-w-[240px] text-[16px] leading-[1.6] text-muted">${p}</p>
-            </li>`
-              )
-              .join('')}
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-cream">
-      <div class="${wrap} pb-12 md:pb-[104px]">
-        ${ctaCard({ label: 'Get involved', href: `${base}involved/` })}
-      </div>
-    </section>
-  </main>
-
-  ${siteFooter()}
-`
+  <section class="section wrap partners" id="how">
+    <p class="kicker">How it works</p>
+    <h2>What it takes to open a spot</h2>
+    <div class="partner-list">
+      <div><h3>School communities</h3><p>Participating Parent Advisory Councils help connect families with the Society. Families don’t have to fill out a financial assistance application with us.</p></div>
+      <div><h3>Camp partners</h3><p>We’re inviting camps to offer even one free or discounted spot. We’ll work with the camp and family to find a fit for the child.</p></div>
+      <div><h3>Community supporters</h3><p>Individuals and businesses can help us plan for the fees that remain. We’re gathering interest in our first campaign now.</p></div>
+    </div>
+    <a class="arrow-link" href="/involved/">See ways to help ${icon('right')}</a>
+  </section>
+  ${invitation()}`
+}

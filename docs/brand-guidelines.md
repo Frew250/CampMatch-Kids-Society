@@ -11,35 +11,35 @@ writing copy or designing anything. If a choice isn't covered here, it should be
 
 ## What we are
 
-Camp Match Kids Society helps kids whose families can't afford it get to summer
-camp — we cover fees and work with camps to open up free and discounted spots.
+Camp Match Kids Society aims to cover camp fees for kids in BC. We invite
+camps to offer free or discounted spots.
 
 **Barbecue version (use this, not grant-speak):**
-> "We help kids whose families can't swing the cost get to summer camp — we cover
-> fees, and we work with camps to open up free or discounted spots."
+> "Our goal is to raise $10,000 to cover camp fees. We’re inviting camps to
+> offer free or discounted spots for kids in BC."
 
 ## The two entities (keep distinct)
 
 - **CampMatch.ca** — the for-profit marketplace ("find the right camp").
-- **Camp Match Kids Society** — a separate **BC nonprofit**, the charitable sibling
-  ("make sure every kid gets one"). Same founders, same brand family, **two legally
-  distinct organisations.**
+- **CampMatch Kids Society** is a separate **BC nonprofit**. The two organizations
+  share founders and a brand family.
 - Visually a clear **sibling**; in **copy**, always distinct — never let anyone think
   a donation goes to the for-profit.
 
 ## Where we are (stage)
 
-Pre-launch, **incorporating** (BC name reservation active; not yet incorporated; not
-yet a registered charity). Early traction is **real and present-tense**: a board in
-place, camps already offering spots, supporters already offering money. Frame as
-*"this is already happening,"* not a someday plan.
+**CampMatch Kids Society incorporated in BC on July 16, 2026.** Charitable
+registration is separate. Use the current receipt notice in the content guide.
+The board is in place and at least one school Parent Advisory Council (PAC)
+has agreed to help connect families. Invite camps to offer spots. Keep offers
+and placements out of the public copy until the Society confirms them.
 
 ## Audience (who we're convincing, in order)
 
 1. **Partner camps & supporters** — already warm; the proof the model works.
 2. **Grant-makers** — later (month 4+).
-3. **Families** — dignity-first, modest "tell us about your kid." Don't over-collect
-   demand we can't yet serve.
+3. **Families** — explain the school PAC process. Keep children's details out
+   of public enquiries.
 - The board is **complete and private** — not a site audience, not named publicly.
 
 ## Voice & register
@@ -56,19 +56,19 @@ place, camps already offering spots, supporters already offering money. Frame as
 
 Centre the **kid and the summer**, never the family's finances.
 - **Avoid:** "low-income," "qualify," "eligible," "underprivileged," means-test language.
-- First contact is **"tell us about your kid,"** not "prove you need help." An open
-  door, not an application.
+- Direct families to their school PAC. Do not ask for financial proof or referrals
+  through the general contact form.
 
 ## Legal guardrails (these bind the copy)
 
-- Say **"donations"** — but NOT "tax-deductible" / receipts until CRA charitable
-  registration is in hand. Don't promise receipts we can't issue.
-- Say **"incorporating"** (in progress), not "incorporated," until filed.
+- Gather expressions of interest only. Include “We’re not a registered charity
+  yet, so we can’t issue tax receipts.” in every footer and the supporter FAQ.
+- Use **"incorporated in BC as a nonprofit"**. Avoid promises about future registration.
 - No invented stats / no claimed placement track record (no kids placed yet).
 
 ## Credibility — ours, not borrowed
 
 Our credibility comes from the **Society's own traction**. Do **not** lean on the
 CampMatch business's assets on this site: the Pedalheads partnership, the registration
-platform, provider data integrations, or the company's advisors. What's ours to state
-(present tense): a board in place, camps already offering spots, supporters stepping up.
+platform, provider data integrations, or the company's advisors. We can describe
+our own incorporation, board and confirmed PAC participation.
