@@ -7,7 +7,7 @@
     <title>Society admin | CampMatch Kids Society</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800;900&amp;display=swap" rel="stylesheet" />
-    <!-- Public page: never put grant details here. The tracker itself is private and needs a sign-in. -->
+    <!-- The admin content is encrypted below and only the password unlocks it. Never put the password or grant details in this file. -->
     <style>
       body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 1.5rem; box-sizing: border-box; text-align: center; background: #fdf8ee; color: #103b32; font: 1.06rem/1.6 Nunito, system-ui, sans-serif; }
       img { width: 220px; height: auto; margin: 0 auto; }
@@ -15,14 +15,53 @@
       p { margin: 0 0 1.75rem; color: #405d54; }
       a { color: #186555; font-weight: 800; }
       .button { justify-self: center; padding: .9rem 1.7rem; margin-bottom: 1.5rem; border-radius: 2rem; background: #186555; color: #fff; text-decoration: none; }
-      a:focus-visible { outline: 3px solid #103b32; outline-offset: 3px; }
+      main { outline: 0; display: grid; justify-items: center; }
+      form { display: grid; gap: .75rem; width: min(20rem, 100%); margin-bottom: 1.5rem; }
+      label { font-weight: 800; text-align: left; }
+      input, button { box-sizing: border-box; width: 100%; padding: .85rem 1.1rem; border-radius: 2rem; font: inherit; }
+      input { border: 2px solid #186555; background: #fff; color: inherit; }
+      button { border: 0; background: #186555; color: #fff; font-weight: 800; cursor: pointer; }
+      button:disabled { opacity: .7; }
+      #message { min-height: 1.6em; margin: 0; color: #9b2c16; }
+      a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid #103b32; outline-offset: 3px; }
     </style>
   </head>
   <body>
     <img src="/society-logo.png" width="600" height="150" alt="CampMatch Kids Society" />
-    <h1>Society admin</h1>
-    <p>For the Society’s directors. You’ll need to sign in.</p>
-    <a class="button" href="https://claude.ai/artifact/QiDhSTCabVivFLHcWXQPbM">Open the grant tracker</a>
-    <a href="/">Back to the website</a>
+    <main tabindex="-1">
+      <h1>Society admin</h1>
+      <p>For the Society’s directors.</p>
+      <form>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+        <button>Unlock</button>
+        <p id="message" role="alert"></p>
+      </form>
+      <a href="/">Back to the website</a>
+    </main>
+    <script>
+      const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0))
+      const salt = bytes('F3YZqxsFBOnpPPheHKIfyg==')
+      const iv = bytes('o7aXU5JAvSFWvr5b')
+      const locked = bytes('8QW4D1z+w3kKQtzXL0mStXUcwbUE30UIAOmMKcuNIl/MYuEEoGOHuKyhXuiH0M9dNTzpKJBWJvPxQp5S4NcjMztl7UvLqeDhQV1TfAwJEekXsSEMaT10WEmDeHb9Vnk8lmV4EF6PW1V4a1rFFXqXUQWkDaKt7kz46gx/DwgRllat4JyjSrkzGK/89/qdIiTqRRWgzrL71Q8bac9PlKYJK+mrQG1FO/Wuvt5XVE4BV1NhJN0E9B7Iwk1/hOQOwz+foU1wGu0OYBdeNZ/G2T1Q79un1WHYJd6cIFO7wVKRuSnJpeU6UTwxJ1BQ5gm5WgE=')
+      const main = document.querySelector('main')
+      const message = document.querySelector('#message')
+      document.querySelector('form').addEventListener('submit', async (event) => {
+        event.preventDefault()
+        const button = event.target.querySelector('button')
+        const password = document.querySelector('#password').value.trim()
+        button.disabled = true
+        message.textContent = ''
+        try {
+          const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
+          const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
+          main.innerHTML = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, locked))
+          main.focus()
+        } catch {
+          button.disabled = false
+          message.textContent = 'That password didn’t work. Please try again.'
+        }
+      })
+    </script>
   </body>
 </html>
